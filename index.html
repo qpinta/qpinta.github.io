@@ -3,44 +3,241 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Q Pinta? — Próxima apertura en General Roca</title>
-  <meta name="description" content="Q Pinta? está por llegar a General Roca. Descubrí recitales, teatro y fiestas cerca tuyo. Versión en pruebas.">
+  <title>Q Pinta? — ¿Qué sale este finde en General Roca?</title>
+  <meta name="description" content="Descubrí recitales, fiestas y teatro cerca tuyo en General Roca. Q Pinta? es tu app para planificar el finde.">
   <link rel="icon" type="image/png" href="192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="hero">
-    <div class="hero__content">
-      <div class="hero__text">
-        <p class="hero__badge">Próxima apertura</p>
-        <h1 class="hero__title">Q Pinta?</h1>
-        <p class="hero__subtitle">
-          ¿Qué sale este finde en General Roca?
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#" class="site-header__brand">
+        <img src="192.png" alt="" class="site-header__logo" width="36" height="36">
+        <span class="site-header__name">Q Pinta?</span>
+      </a>
+      <nav class="site-header__nav">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#organizadores">Organizadores</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <a href="#descarga" class="btn btn--header">Descargar</a>
+      <button class="site-header__burger" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero__grid">
+
+      <!-- Left column -->
+      <div class="hero__left">
+        <h1 class="hero__title">
+          <span class="hero__title-line">¿Qué sale</span>
+          <span class="hero__title-line">este <em class="hero__accent">finde</em><span class="hero__underline"></span></span>
+          <span class="hero__title-line">en Roca?</span>
+        </h1>
+        <p class="hero__lede">
+          Recitales, fiestas, teatro y planes cerca tuyo.
+          Una sola app, todo en <strong>General Roca</strong>.
         </p>
-        <p class="hero__description">
-          Recitales, fiestas y teatro cerca tuyo. Encontrá un plan,
-          guardalo e invitá a tus amigos.
-        </p>
-        <div class="hero__status">
-          <span class="status-dot"></span>
-          <span>Versión de prueba · Android</span>
+        <div class="hero__ctas">
+          <a href="#descarga" class="btn btn--primary btn--large" id="hero-download">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M3 1L10 8L17 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M1 16.5L10 23L19 16.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>
+              <small>Descargar para</small>
+              <strong>Android</strong>
+            </span>
+          </a>
+          <a href="#como-funciona" class="hero__link">Cómo funciona →</a>
         </div>
       </div>
 
-      <div class="hero__visual">
-        <div class="phone-frame">
-          <img src="qp-inicio.png" alt="Vista previa de Q Pinta?" class="phone-screen">
+      <!-- Right column -->
+      <div class="hero__right">
+        <div class="hero__photo-wrap">
+          <img src="5.jpg" alt="Público en un recital" class="hero__photo">
+
+          <!-- Phone mockup -->
+          <div class="hero__phone">
+            <div class="phone-mock">
+              <img src="qp-inicio.png" alt="Pantalla de inicio de Q Pinta?" class="phone-mock__screen">
+            </div>
+          </div>
+
+          <!-- Sticker 1: social note -->
+          <div class="hero__sticker hero__sticker--1">
+            <img src="6.jpg" alt="" class="hero__sticker-avatar" width="28" height="28">
+            <span>¿Quién se suma? 👀</span>
+          </div>
+
+          <!-- Sticker 2: pink star -->
+          <div class="hero__sticker hero__sticker--2" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="54" height="54"><path d="M30 2l6.9 18.5H57l-16 11.6 6.1 18.9L30 39.5 12.9 51l6.1-18.9L3 20.5h20.1z" fill="#ff4d8d" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="hero__image">
-      <img src="5.jpg" alt="Público en un recital" class="background-photo">
     </div>
-  </main>
+  </section>
 
-  <footer class="footer">
-    <p>© 2026 Q Pinta? — General Roca, Río Negro</p>
+  <!-- ========== CÓMO FUNCIONA ========== -->
+  <section id="como-funciona" class="section section--como">
+    <div class="container">
+      <h2 class="section__title">¿Cómo <em>funciona</em>?</h2>
+      <p class="section__intro">Tres pasos simples para no perderte nada.</p>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step__img-wrap">
+            <img src="0.jpg" alt="" class="step__img" loading="lazy">
+            <span class="step__num">1</span>
+          </div>
+          <h3 class="step__title">Explorá</h3>
+          <p class="step__text">Mirá en un vistazo todos los eventos que pasan este finde en General Roca y alrededores.</p>
+        </article>
+
+        <article class="step">
+          <div class="step__img-wrap">
+            <img src="1.jpg" alt="" class="step__img" loading="lazy">
+            <span class="step__num">2</span>
+          </div>
+          <h3 class="step__title">Guardá &amp; compartí</h3>
+          <p class="step__text">Marcá lo que te interesa y compartilo con tu grupo para armar el plan perfecto.</p>
+        </article>
+
+        <article class="step">
+          <div class="step__img-wrap">
+            <img src="7.jpg" alt="" class="step__img" loading="lazy">
+            <span class="step__num">3</span>
+          </div>
+          <h3 class="step__title">Disfrutá</h3>
+          <p class="step__text">Llegá, disfrutá y contale a tus amigos qué pinta mejor. Así de simple.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DESCARGA ========== -->
+  <section id="descarga" class="section section--descarga">
+    <div class="container">
+      <h2 class="section__title">Descargá <em>Q Pinta?</em></h2>
+      <p class="section__intro">Esta es una demo técnica offline (versión 0.1.0). Los eventos que vas a ver son simulados y no representan actividades reales.</p>
+      <div class="descarga-grid">
+
+        <div class="descarga-info">
+          <div id="descarga-android" class="descarga-card">
+            <h3>Android</h3>
+            <p class="descarga-card__req">Android 7.0+ · ARM64</p>
+            <p class="descarga-card__note" id="descarga-note"></p>
+            <a href="Q-Pinta-0.1.0-arm64.apk" class="btn btn--primary btn--large descarga-card__btn" id="descarga-apk-btn" download>
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M3 1L10 8L17 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M1 16.5L10 23L19 16.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><small>Descargar</small><strong>Q-Pinta-0.1.0-arm64.apk</strong></span>
+            </a>
+            <details class="descarga-card__details">
+              <summary>Instrucciones de instalación</summary>
+              <ol>
+                <li>Abrí el archivo <strong>.apk</strong> descargado.</li>
+                <li>Si tu navegador lo pide, habilitá <em>«Permitir desde esta fuente»</em> en Ajustes.</li>
+                <li>Tocá <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li>
+                <li>Si habilitaste el permiso de instalación, podés desactivarlo al terminar.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div id="descarga-ios" class="descarga-card descarga-card--ios">
+            <h3>iOS</h3>
+            <p>Por ahora Q Pinta? está disponible solo para Android.</p>
+          </div>
+        </div>
+
+        <div class="descarga-qr">
+          <p class="descarga-qr__label">Escaneá con tu celular</p>
+          <div id="qr-container" class="descarga-qr__box" aria-label="Código QR para descargar Q Pinta?"></div>
+          <p class="descarga-qr__url">qpinta.github.io</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ORGANIZADORES ========== -->
+  <section id="organizadores" class="section section--organizers">
+    <div class="container">
+      <h2 class="section__title">¿Organizás <em>eventos</em>?</h2>
+      <div class="organizers-card">
+        <p>Al principio vas a poder publicar <strong>gratis</strong>. Nuestro equipo revisará cada propuesta antes de mostrarla en la app.</p>
+        <p>Prepará el nombre del evento, la fecha, el lugar, la edad de ingreso, una imagen y un contacto para consultas.</p>
+        <p>El portal todavía no recibe eventos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="faq" class="section section--faq">
+    <div class="container">
+      <h2 class="section__title">Preguntas <em>frecuentes</em></h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>¿Q Pinta? es gratis?</summary>
+          <p>Sí, la app es completamente gratuita. Esta versión es una demo técnica (0.1.0) con eventos simulados, sin conexión ni cuentas.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Necesito crear una cuenta?</summary>
+          <p>No. Esta es una demo visual offline, no hay cuentas reales ni datos personales. Los eventos que ves son simulados con fines demostrativos.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿En qué ciudades funciona?</summary>
+          <p>Por ahora estamos enfocados en <strong>General Roca, Río Negro</strong>. La idea es ir sumando más ciudades de la región.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Puedo publicar mi evento?</summary>
+          <p>Todavía no. Consultá <a href="#organizadores">qué datos vas a necesitar</a> cuando abramos el portal.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Por qué solo Android por ahora?</summary>
+          <p>Arrancamos con Android para iterar rápido con una demo offline. No hay fecha definida para otras plataformas.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Los datos de los eventos son reales?</summary>
+          <p>No. Esta versión (0.1.0) es una demo técnica que funciona offline. Todos los eventos que se muestran son simulados con fines demostrativos y no representan actividades reales.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Ya tengo una versión anterior instalada y no me deja actualizar</summary>
+          <p>Si ya instalaste una demo firmada para desarrollo con una clave distinta, Android no te va a dejar actualizar porque cambia la firma digital. En ese caso, desinstalá la versión anterior y volvé a instalar desde esta página.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="192.png" alt="" width="28" height="28">
+        <span>Q Pinta?</span>
+      </div>
+      <p class="site-footer__copy">© 2026 Q Pinta? — General Roca, Río Negro, Argentina</p>
+      <nav class="site-footer__links">
+        <a href="#organizadores">Organizadores</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#descarga">Descargar</a>
+      </nav>
+    </div>
   </footer>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
