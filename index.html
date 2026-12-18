@@ -22,7 +22,7 @@
         <a href="#organizadores">Organizadores</a>
         <a href="#faq">Preguntas</a>
       </nav>
-      <a href="#descarga" class="btn btn--header">Descargar</a>
+      <a href="https://github.com/qpinta/app/releases/latest" class="btn btn--header">Descargar</a>
       <button class="site-header__burger" aria-label="Menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -43,7 +43,7 @@
         </h1>
         <p class="hero__lede">Recitales, fiestas y teatro para salir con amigos. Probá la demo de Android con eventos de ejemplo.</p>
         <div class="hero__ctas">
-          <a href="#descarga" class="btn btn--primary btn--large" id="hero-download"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Probar la demo</a>
+          <a href="https://github.com/qpinta/app/releases/latest" class="btn btn--primary btn--large" id="hero-download"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Probar la demo</a>
           <a href="#como-funciona" class="hero__link">Cómo funciona →</a>
         </div>
       </div>
@@ -111,49 +111,6 @@
     </div>
   </section>
 
-  <!-- ========== DESCARGA ========== -->
-  <section id="descarga" class="section section--descarga">
-    <div class="container">
-      <h2 class="section__title">Descargá <em>Q Pinta?</em></h2>
-      <p class="section__intro">Versión 0.1.0 · Sin cuenta y sin conexión. Los eventos son de ejemplo.</p>
-      <div class="descarga-grid">
-
-        <div class="descarga-info">
-          <div id="descarga-android" class="descarga-card">
-            <h3>Android</h3>
-            <p class="descarga-card__req">Android 7.0+ · ARM64</p>
-            <p class="descarga-card__note" id="descarga-note"></p>
-            <a href="Q-Pinta-0.1.0-arm64.apk" class="btn btn--primary btn--large descarga-card__btn" id="descarga-apk-btn" style="display:none" download>
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M3 1L10 8L17 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M1 16.5L10 23L19 16.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>Descargar APK · 16,3 MB</strong></span>
-            </a>
-            <details class="descarga-card__details">
-              <summary>Instrucciones de instalación</summary>
-              <ol>
-                <li>Abrí el archivo <strong>.apk</strong> descargado.</li>
-                <li>Si tu navegador lo pide, habilitá <em>«Permitir desde esta fuente»</em> en Ajustes.</li>
-                <li>Tocá <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li>
-                <li>Si habilitaste el permiso de instalación, podés desactivarlo al terminar.</li>
-              </ol>
-            </details>
-          </div>
-
-          <div id="descarga-ios" class="descarga-card descarga-card--ios">
-            <h3>iOS</h3>
-            <p>Por ahora Q Pinta? está disponible solo para Android.</p>
-          </div>
-        </div>
-
-        <div class="descarga-qr">
-          <p class="descarga-qr__label">Escaneá con tu celular</p>
-          <div id="qr-container" class="descarga-qr__box" aria-label="Código QR para descargar Q Pinta?"></div>
-          <p class="descarga-qr__url">qpinta.github.io</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ========== ORGANIZADORES ========== -->
   <section id="organizadores" class="section section--organizers">
     <div class="container">
@@ -171,6 +128,11 @@
     <div class="container">
       <h2 class="section__title">Preguntas <em>frecuentes</em></h2>
       <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>¿Dónde descargo la app?</summary>
+          <p>Abrí la <a href="https://github.com/qpinta/app/releases/latest">última versión en GitHub</a> y tocá «Descargar el APK de Android». También lo encontrás en la sección <strong>Assets</strong>.</p>
+        </details>
 
         <details class="faq-item">
           <summary>¿Q Pinta? es gratis?</summary>
@@ -204,7 +166,7 @@
 
         <details class="faq-item">
           <summary>Ya tengo una versión anterior instalada y no me deja actualizar</summary>
-          <p>Si ya instalaste una demo firmada para desarrollo con una clave distinta, Android no te va a dejar actualizar porque cambia la firma digital. En ese caso, desinstalá la versión anterior y volvé a instalar desde esta página.</p>
+          <p>Si ya instalaste una demo firmada para desarrollo con una clave distinta, Android no te va a dejar actualizar porque cambia la firma digital. En ese caso, desinstalá la versión anterior y volvé a instalar el APK desde GitHub Releases.</p>
         </details>
 
       </div>
@@ -220,13 +182,11 @@
 
   <dialog id="privacidad" aria-labelledby="priv-title">
     <h2 id="priv-title">Privacidad en Q Pinta?</h2>
-    <p>Tu navegador comprueba la compatibilidad con la demo usando los datos que tiene disponibles sobre tu sistema y procesador. Esa comprobación se hace en tu dispositivo.</p>
     <p>GitHub Pages aloja esta web y puede registrar tu dirección IP cuando la visitás. Consultá la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
     <p>La demo 0.1.0 funciona sin conexión, con eventos de ejemplo y sin crear una cuenta. Para consultas, <a href="mailto:altovalletechnologies@gmail.com">escribile a Alto Valle Technologies</a>.</p>
     <form method="dialog"><button class="btn btn--primary">Cerrar</button></form>
   </dialog>
 
-  <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

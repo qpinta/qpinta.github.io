@@ -254,7 +254,7 @@ section[id]{scroll-margin-top:68px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 /* ===== sections.css — rediseño de secciones =====
-   Complementa style.css para #como-funciona, #descarga, #organizadores, #faq.
+   Complementa style.css para #como-funciona, #organizadores, #faq.
    No usa !important para que JS pueda ocultar/mostrar elementos. */
 
 /* ---------- CÓMO FUNCIONA ---------- */
@@ -320,171 +320,6 @@ section[id]{scroll-margin-top:68px}
 }
 
 .step:hover { transform: none; }
-
-/* ---------- DESCARGA ---------- */
-.section--descarga {
-  background: var(--black);
-  color: var(--cream);
-  padding: 5rem 0;
-}
-
-.section--descarga .section__title {
-  color: var(--cream);
-}
-
-.section--descarga .section__title em::after {
-  background: var(--lime);
-  opacity: 0.5;
-}
-
-.section--descarga .section__intro {
-  color: var(--cream);
-  opacity: 0.65;
-}
-
-.descarga-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-/* Si el QR se oculta (JS), centrar la columna única */
-.descarga-grid:has(.descarga-qr[style*="display: none"]),
-.descarga-grid:has(.descarga-qr[style*="display:none"]) {
-  grid-template-columns: minmax(0, 600px);
-  justify-content: center;
-}
-
-.descarga-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.descarga-card {
-  background: var(--black-soft);
-  border: 1px solid rgba(204, 255, 64, 0.12);
-  border-radius: var(--radius);
-  padding: 2rem;
-  box-shadow: none;
-  color: var(--cream);
-}
-
-.descarga-card h3 {
-  color: var(--cream);
-  font-size: 1.3rem;
-  margin-bottom: 0.35rem;
-}
-
-.descarga-card__req {
-  color: var(--lime);
-  opacity: 0.8;
-  font-size: 0.82rem;
-  margin-bottom: 0.75rem;
-}
-
-.descarga-card__note {
-  background: rgba(204, 255, 64, 0.08);
-  border-left-color: var(--lime);
-  color: var(--cream);
-  opacity: 0.85;
-  border-radius: var(--radius-sm);
-}
-
-.descarga-card__btn {
-  background: var(--lime);
-  color: var(--black);
-}
-
-.descarga-card__btn:hover {
-  background: var(--lime-dark);
-  box-shadow: 0 8px 24px rgba(204, 255, 64, 0.2);
-}
-
-.descarga-card__details {
-  margin-top: 1.25rem;
-  border-top: 1px solid rgba(253, 245, 236, 0.1);
-  padding-top: 1rem;
-}
-
-.descarga-card__details summary {
-  color: var(--lime);
-  font-weight: 800;
-  font-size: 0.9rem;
-  cursor: pointer;
-  opacity: 0.9;
-}
-
-.descarga-card__details summary:hover { opacity: 1; }
-
-.descarga-card__details ol {
-  margin-top: 0.75rem;
-  padding-left: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.descarga-card__details li {
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--cream);
-  opacity: 0.75;
-  font-weight: 600;
-}
-
-.descarga-card__details li strong,
-.descarga-card__details li em {
-  color: var(--cream);
-}
-
-.descarga-card--ios {
-  opacity: 0.5;
-  background: transparent;
-  border-style: dashed;
-}
-
-/* QR sobre blanco, sin recortes */
-.descarga-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  background: #fff;
-  padding: 2rem;
-  border-radius: var(--radius);
-  text-align: center;
-  box-shadow: none;
-}
-
-.descarga-qr__label {
-  color: var(--black);
-  font-weight: 800;
-  font-size: 0.9rem;
-  opacity: 0.6;
-}
-
-.descarga-qr__box {
-  width: 200px;
-  height: 200px;
-  border: none;
-  border-radius: 0;
-  overflow: visible;
-}
-
-.descarga-qr__box svg,
-.descarga-qr__box img {
-  width: 200px;
-  height: 200px;
-}
-
-.descarga-qr__url {
-  color: var(--black);
-  font-weight: 700;
-  font-size: 0.8rem;
-  opacity: 0.45;
-}
 
 /* ---------- ORGANIZADORES ---------- */
 .section--organizers {
@@ -619,16 +454,6 @@ section[id]{scroll-margin-top:68px}
 
 /* Tablet */
 @media (max-width: 968px) {
-  .descarga-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .descarga-qr {
-    order: -1;
-    align-self: center;
-  }
-
   .organizers-card {
     grid-template-columns: 1fr;
     gap: 0;
@@ -638,7 +463,6 @@ section[id]{scroll-margin-top:68px}
 /* Mobile */
 @media (max-width: 640px) {
   .section--como,
-  .section--descarga,
   .section--organizers,
   .section--faq {
     padding: 3.5rem 0;
@@ -669,16 +493,6 @@ section[id]{scroll-margin-top:68px}
   .step__title { font-size: 1rem; }
   .step__text { font-size: 0.85rem; }
 
-  /* Descarga mobile */
-  .descarga-card { padding: 1.25rem; }
-
-  .descarga-qr__box,
-  .descarga-qr__box svg,
-  .descarga-qr__box img {
-    width: 170px;
-    height: 170px;
-  }
-
   /* Organizadores mobile */
   .organizers-card p { font-size: 0.95rem; }
   .organizers-card p:first-child { font-size: 1rem; }
@@ -705,17 +519,6 @@ section[id]{scroll-margin-top:68px}
   .step { gap: 0.75rem; }
   .step__title { font-size: 0.92rem; }
   .step__text { font-size: 0.82rem; line-height: 1.45; }
-
-  .descarga-card { padding: 1rem; }
-  .descarga-card__btn { font-size: 0.85rem; padding: 0.75rem 1rem; }
-
-  .descarga-qr { padding: 1.25rem; }
-  .descarga-qr__box,
-  .descarga-qr__box svg,
-  .descarga-qr__box img {
-    width: 140px;
-    height: 140px;
-  }
 
   .faq-item summary { font-size: 0.9rem; }
   .faq-item summary::after { width: 24px; height: 24px; font-size: 1.2rem; }
@@ -751,8 +554,6 @@ section[id]{scroll-margin-top:68px}
 #organizadores .organizers-card{display:block;max-width:none;padding:0;margin:0}
 #organizadores .organizers-card p{display:block;margin:10px 0;max-width:none}
 #faq .faq-list{max-width:none}
-.descarga-grid{align-items:stretch}
-#descarga-android{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
 @media(max-width:760px){
 .steps,#organizadores .container{grid-template-columns:1fr;gap:22px}
 .step{display:grid;grid-template-columns:25% 1fr;gap:4px 14px;align-items:start}
