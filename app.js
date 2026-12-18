@@ -6,6 +6,11 @@
   var nav = document.querySelector('.site-header__nav');
 
   if (burger && nav) {
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+
     burger.addEventListener('click', function () {
       var isOpen = nav.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', String(isOpen));
@@ -13,10 +18,22 @@
 
     // Close menu on nav click
     nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Escape cierra el menú y devuelve el foco al botón
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeMenu();
+        burger.focus();
+      }
+    });
+
+    // Tap/clic afuera del menú lo cierra
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (nav.contains(e.target) || burger.contains(e.target)) return;
+      closeMenu();
     });
   }
 
@@ -40,6 +57,9 @@
   var iosCard = document.getElementById('descarga-ios');
   var qrBlock = document.querySelector('.descarga-qr');
   var installDetails = androidCard ? androidCard.querySelector('.descarga-card__details') : null;
+
+  // El link del APK queda oculto hasta terminar la detección (en HTML ya nace con display:none)
+  if (apkBtn) apkBtn.style.display = 'none';
 
   async function detectPlatform() {
     var out = { os: null, arch: null, bitness: null, version: null };
@@ -109,7 +129,7 @@
     if (isIOS) {
       // Solo tarjeta iOS
       show(androidCard, false);
-      setNote('🍎 Q Pinta? todavía no está disponible para iOS. Estamos trabajando en ello.');
+      setNote('Q Pinta? todavía no está disponible para iPhone ni iPad. Lo estamos preparando.');
     } else if (isAndroid) {
       show(androidCard, true);
 
@@ -122,42 +142,32 @@
         show(apkBtn, false);
         show(installDetails, false);
         if (tooOld) {
-          setNote('⚠️ Tu Android es ' + platform.version + '. Q Pinta? requiere Android 7.0 o superior.');
+          setNote('Detectamos Android ' + platform.version + '. Q Pinta? necesita Android 7.0 o más nuevo.');
         } else if (is32) {
-          setNote('❌ Tu dispositivo es de 32 bits. El APK requiere ARM64 de 64 bits.');
+          setNote('Detectamos un dispositivo de 32 bits. El APK es para ARM64 de 64 bits.');
         } else {
-          setNote('❌ Tu procesador (' + platform.arch + ') no es compatible. El APK requiere ARM64.');
+          setNote('Detectamos un procesador ' + platform.arch + '. El APK es para ARM64, así que quizá no funcione.');
         }
       } else if (platform.arch === 'arm64' && platform.version >= 7) {
         // ARM64 confirmado: habilitar descarga
         show(apkBtn, true);
         show(installDetails, true);
-        setNote('✅ Tu dispositivo es ARM64 de 64 bits con Android ' + (platform.version || '7+') + '. Descargá el APK e instalalo.');
+        setNote('Tu dispositivo aparece como ARM64 de 64 bits con Android ' + (platform.version || '7+') + '. Descargá el APK e instalalo.');
       } else {
-        // Android con arquitectura desconocida: permitir con advertencia (nunca asumir ARM64)
+        // Android con arquitectura desconocida: mostrar advertencia, habilitar el APK recién ahora que terminó la detección
         show(apkBtn, true);
         show(installDetails, true);
-        setNote('📱 No pudimos confirmar la arquitectura de tu dispositivo. El APK es para Android 7.0+ ARM64. Si tu celular es más antiguo, de 32 bits o x86, no funcionará.');
+        setNote('No pudimos confirmar la arquitectura de tu dispositivo. El APK es para Android 7.0 o más nuevo con ARM64. Si tu celular es más antiguo, de 32 bits o x86, puede que no funcione.');
       }
     } else {
       // Desktop: solo QR y requisitos, sin APK
       show(androidCard, true);
       show(apkBtn, false);
       show(installDetails, false);
-      setNote('💻 Escaneá el código QR desde tu Android 7.0+ ARM64 para descargar el APK.');
+      setNote('Escaneá el código QR desde tu celular Android 7.0 o más nuevo con ARM64 para bajar el APK.');
     }
 
-    // Hero download button adapts
-    var heroDownload = document.getElementById('hero-download');
-    if (heroDownload) {
-      if (isIOS) {
-        heroDownload.style.opacity = '0.5';
-        
-        var strong = heroDownload.querySelector('strong');
-        if (strong) strong.textContent = 'Android'; heroDownload.querySelector('small').textContent = 'Disponible solo en';
-      }
-      // Android/desktop: el botón sigue apuntando a #descarga
-    }
+    // Hero download button: no se modifica ni su opacidad ni su texto en ningún caso (tampoco en iOS)
   }
 
   init();
