@@ -222,20 +222,20 @@
   </section>
 
   <!-- ========== FOOTER ========== -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__brand">
-        <img src="192.png" alt="" width="28" height="28">
-        <span>Q Pinta?</span>
-      </div>
-      <p class="site-footer__copy">© 2026 Q Pinta? — General Roca, Río Negro, Argentina</p>
-      <nav class="site-footer__links">
-        <a href="#organizadores">Organizadores</a>
-        <a href="#faq">Preguntas</a>
-        <a href="#descarga">Descargar</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Alto Valle Technologies"><meta itemprop="email" content="altovalletechnologies@gmail.com"><link itemprop="url" href="https://altovalletechnologies.com/"><div class="container"><div class="footer-row"><a class="brand" href="/" aria-label="Q Pinta?, inicio" translate="no"><img src="192.png" width="28" height="28" alt="">Q Pinta?</a><nav class="footer-links" aria-label="Enlaces del pie de página"><a href="#como-funciona">El proyecto</a><button type="button" onclick="document.getElementById('privacidad').showModal()">Privacidad</button><a href="mailto:altovalletechnologies@gmail.com">Contacto</a></nav><a class="development-credit" href="https://altovalletechnologies.com/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="alto-title">
+  <title id="alto-title">Alto Valle Technologies — símbolo pulido</title>
+  <path fill="#024137" d="M42 84 75 51C81 48 87 46 96 46H173C184 46 190 50 195 58.5L236 129.51C242 140 238 149 231 157L215 173C203 158 184 153 158 147C139 143 125 137 125 128C125 120 134 112 129 103C121 87 85 83 42 84Z"/>
+  <path fill="#869b76" d="M29 99H49C77 99 106 102 105 116C104 123 95 130 96 139C97 153 119 158 143 166C168 174 185 182 185 193C185 203 175 210 164 210H84C72 210 64 205 58 196L23.36 136C17.36 127 18.36 118 23.36 110C25 107 27 102 29 99Z"/>
+</svg>
+<span>Desarrollado por<strong translate="no">Alto Valle Technologies</strong></span></a></div><p class="footer-note">Q Pinta? es un proyecto en desarrollo. Los eventos de la demo son ilustrativos.</p></div></footer>
+
+  <dialog id="privacidad" aria-labelledby="priv-title">
+    <h2 id="priv-title">Privacidad en Q Pinta?</h2>
+    <p>Tu navegador comprueba la compatibilidad con la demo usando los datos que tiene disponibles sobre tu sistema y procesador. Esa comprobación se hace en tu dispositivo.</p>
+    <p>GitHub Pages aloja esta web y puede registrar tu dirección IP cuando la visitás. Consultá la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
+    <p>La demo 0.1.0 funciona sin conexión, con eventos de ejemplo y sin crear una cuenta. Para consultas, <a href="mailto:altovalletechnologies@gmail.com">escribile a Alto Valle Technologies</a>.</p>
+    <form method="dialog"><button class="btn btn--primary">Cerrar</button></form>
+  </dialog>
 
   <script src="qr.js"></script>
   <script src="app.js"></script>
